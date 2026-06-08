@@ -1,0 +1,101 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAKTEK SITE — VERCEL DEPLOY INSTRUCTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WHAT'S IN THIS FOLDER
+──────────────────────
+  index.html        ← Your website
+  vercel.json       ← Vercel config (don't edit)
+  api/
+    news.js         ← The server function that
+                       fetches trucking news safely
+
+
+STEP 1 — GET YOUR ANTHROPIC API KEY (free)
+───────────────────────────────────────────
+1. Go to: https://console.anthropic.com
+2. Sign up for a free account
+3. Click "API Keys" in the left sidebar
+4. Click "Create Key" — give it a name like "PakTek"
+5. COPY the key immediately (you only see it once)
+   It looks like: sk-ant-api03-xxxxxxxxxxxxxxxx...
+6. Paste it somewhere safe (Notepad, Notes app)
+
+
+STEP 2 — CREATE A FREE VERCEL ACCOUNT
+───────────────────────────────────────
+1. Go to: https://vercel.com
+2. Click "Sign Up" — use your email or GitHub
+3. You'll land on your Vercel dashboard
+
+
+STEP 3 — DEPLOY YOUR SITE
+───────────────────────────
+1. On your Vercel dashboard, click "Add New" → "Project"
+2. Click "Deploy from your computer" (or drag & drop)
+3. DRAG THIS ENTIRE FOLDER onto the Vercel upload area
+   (The whole "paktek-site" folder — not just index.html)
+4. Vercel will detect the settings automatically
+5. Click "Deploy"
+6. Wait about 60 seconds...
+7. You'll get a live URL like: paktek-site.vercel.app
+
+
+STEP 4 — ADD YOUR API KEY (the important part)
+────────────────────────────────────────────────
+After deploying:
+1. Go to your project in Vercel dashboard
+2. Click "Settings" tab
+3. Click "Environment Variables" in the left menu
+4. Click "Add New"
+5. Name:  ANTHROPIC_API_KEY
+   Value: (paste your key from Step 1)
+6. Make sure "Production" is checked
+7. Click "Save"
+8. Go back to "Deployments" and click "Redeploy"
+   (choose the latest deployment → Redeploy)
+
+
+STEP 5 — TEST IT
+─────────────────
+1. Visit your site URL
+2. Scroll down to "Trucking Market News"
+3. News should load automatically within a few seconds
+4. If it doesn't, click "Refresh News"
+
+
+STEP 6 — ADD YOUR CUSTOM DOMAIN (optional, free)
+──────────────────────────────────────────────────
+1. In Vercel dashboard → Settings → Domains
+2. Type your domain (e.g. paktek.us)
+3. Vercel will show you DNS settings to update
+4. Log into your domain registrar (GoDaddy, Namecheap, etc.)
+5. Update the DNS records as shown
+6. Takes 10–30 minutes to go live
+
+
+TROUBLESHOOTING
+────────────────
+News not loading?
+  → Check you added the API key in Step 4
+  → Make sure you redeployed after adding the key
+  → Check Vercel dashboard → Functions → news for error logs
+
+Site looks broken?
+  → Make sure you uploaded the whole folder, not just index.html
+  → The api/ folder must be included
+
+Need help?
+  → Vercel support: https://vercel.com/support
+  → Or ask Claude at claude.ai
+
+
+COST SUMMARY
+─────────────
+  Vercel hosting:     FREE (forever for this size site)
+  Anthropic API:      FREE $5 credit on signup
+                      ~$0.002 per news refresh after that
+                      ($5 = ~2,500 refreshes — years of use)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

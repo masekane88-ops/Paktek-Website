@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PakTek LLC | Heavy Haul, Van & Medical Equipment Freight</title>
+  <meta name="description" content="PakTek LLC – specialists in heavy haul, medical equipment transport (MRI, hospital beds, lab furniture), and white-glove van freight. Agent for Bennett Motor Express. Call 763-421-6969." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #05070d;
+      --navy:   #080c14;
+      --navy2:  #0c1220;
+      --navy3:  #10192c;
+      --navy4:  #162038;
+      --blue:   #1a6fd4;
+      --blue2:  #2d87f0;
+      --blue3:  #4d9ef5;
+      --blueglow: rgba(26,111,212,0.22);
+      --white:  #ffffff;
+      --offwhite: #e8edf5;
+      --muted:  #7a8fa8;
+      --muted2: #a0b2c8;
+      --border: rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.12);
+      --radius: 12px;
+      --shadow: 0 8px 40px rgba(0,0,0,0.4);
+      /* Keep old var names as aliases so existing code still works */
+      --orange: #1a6fd4;
+      --orange2: #4d9ef5;
+      --gold: #3b82f6;
+      --light: #f0f4f8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, .nav-logo .logo-text, .stat-num, .cap-num, .b-num, .bennett-wordmark {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 56px;
+      height: 76px;
+      background: rgba(5,7,13,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none; color: var(--white);
+    }
+    .nav-logo .logo-mark {
+      width: 40px; height: 40px;
+      background: var(--blue);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800; font-size: 17px; letter-spacing: -0.5px;
+      color: #fff; flex-shrink: 0;
+    }
+    .nav-logo .logo-text { font-weight: 700; font-size: 19px; letter-spacing: 0.2px; }
+    .nav-logo .logo-sub  { font-size: 10px; color: var(--muted); font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; }
+
+    .nav-links { display: flex; align-items: center; gap: 40px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: color .2s; letter-spacing: 0.2px;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--blue); color: #fff; padding: 10px 24px;
+      border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600;
+      transition: background .2s, transform .15s;
+      letter-spacing: 0.2px;
+    }
+    .nav-cta:hover { background: var(--blue2); transform: translateY(-1px); color:#fff; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 140px 24px 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% -10%, rgba(26,111,212,0.2) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(26,111,212,0.06) 0%, transparent 50%),
+        linear-gradient(180deg, #080c14 0%, #05070d 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse at center, black 15%, transparent 75%);
+    }
+    #hero > * { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(26,111,212,0.1); border: 1px solid rgba(26,111,212,0.28);
+      border-radius: 100px; padding: 7px 18px;
+      font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--blue3); margin-bottom: 32px;
+    }
+    .hero-badge .dot { width: 5px; height: 5px; background: var(--blue2); border-radius: 50%; }
+
+    h1 {
+      font-size: clamp(44px, 6.5vw, 82px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -2.5px;
+      max-width: 860px;
+      margin: 0 auto 28px;
+      color: var(--white);
+    }
+    h1 .accent { color: var(--blue2); }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--muted2);
+      max-width: 580px;
+      margin: 0 auto 48px;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--blue); color: #fff;
+      padding: 15px 32px; border-radius: 9px; text-decoration: none;
+      font-weight: 600; font-size: 15px; transition: all .2s;
+      letter-spacing: 0.2px;
+    }
+    .btn-primary:hover { background: var(--blue2); transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent; color: var(--offwhite);
+      padding: 15px 32px; border-radius: 9px; text-decoration: none;
+      font-weight: 500; font-size: 15px;
+      border: 1px solid rgba(255,255,255,0.18);
+      transition: all .2s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.04); }
+
+    .hero-stats {
+      display: flex; gap: 0; margin-top: 80px;
+      border: 1px solid var(--border2); border-radius: 14px;
+      overflow: hidden; background: rgba(255,255,255,0.025);
+      backdrop-filter: blur(12px);
+    }
+    .stat {
+      padding: 26px 44px; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-size: 30px; font-weight: 800; color: var(--white); letter-spacing: -0.5px; }
+    .stat-label { font-size: 11px; color: var(--muted); font-weight: 500; letter-spacing: 0.8px; margin-top: 4px; text-transform: uppercase; }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 56px; max-width: 1240px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--blue2); margin-bottom: 14px;
+    }
+    h2 {
+      font-size: clamp(28px, 3.8vw, 46px); font-weight: 700;
+      letter-spacing: -1px; line-height: 1.12;
+      margin-bottom: 16px;
+    }
+    .section-lead {
+      font-size: 17px; color: var(--muted2); max-width: 560px;
+      line-height: 1.75; margin-bottom: 56px;
+    }
+
+    /* ── SERVICES ── */
+    #services { padding-top: 80px; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .service-card {
+      background: var(--navy2); padding: 48px 44px;
+      transition: background .25s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--blue);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .service-card:hover { background: var(--navy3); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-card.featured {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+      background: linear-gradient(135deg, #0f1e38 0%, #0c1220 100%);
+    }
+    .service-card.featured::before { transform: scaleX(1); height: 2px; }
+
+    .service-icon {
+      width: 50px; height: 50px; border-radius: 12px;
+      background: rgba(26,111,212,0.12);
+      border: 1px solid rgba(26,111,212,0.2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px; font-size: 24px;
+    }
+    .service-card h3 { font-size: 21px; font-weight: 700; margin-bottom: 12px; }
+    .service-card p { font-size: 15px; color: var(--muted2); line-height: 1.72; margin-bottom: 20px; }
+
+    .service-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .tag {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.2px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 6px; padding: 4px 11px; color: var(--muted2);
+    }
+    .tag.hot { background: rgba(26,111,212,0.12); border-color: rgba(26,111,212,0.25); color: var(--blue3); }
+
+    .service-specs { list-style: none; }
+    .service-specs li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; color: var(--muted2); padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .service-specs li:last-child { border-bottom: none; }
+    .service-specs li::before { content: '✓'; color: var(--blue2); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── SHARED SERVICE SECTION ── */
+    .svc-section {
+      padding: 96px 48px;
+      max-width: 100%;
+      border-top: 1px solid var(--border);
+    }
+    .svc-section.alt-bg {
+      background: linear-gradient(180deg, transparent 0%, rgba(26,111,212,0.04) 50%, transparent 100%);
+    }
+    .svc-section.dark-bg {
+      background: var(--navy2);
+    }
+    .svc-inner { max-width: 1200px; margin: 0 auto; }
+
+    .svc-layout {
+      display: grid; grid-template-columns: 340px 1fr; gap: 64px; align-items: start;
+      margin-top: 48px;
+    }
+    .svc-layout.flip { grid-template-columns: 1fr 340px; }
+    .svc-layout.flip .svc-sidebar { order: 2; }
+    .svc-layout.flip .svc-photos { order: 1; }
+
+    .svc-sidebar h3 { font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+    .svc-spec-list { list-style: none; margin-bottom: 28px; }
+    .svc-spec-list li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 14px; color: var(--muted2); padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      line-height: 1.5;
+    }
+    .svc-spec-list li:last-child { border-bottom: none; }
+    .svc-spec-list li::before { content: '✓'; color: var(--orange); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .svc-cta-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue); color: #fff;
+      padding: 13px 24px; border-radius: 9px; text-decoration: none;
+      font-weight: 600; font-size: 14px; transition: background .2s, transform .15s;
+      margin-top: 8px;
+    }
+    .svc-cta-link:hover { background: var(--blue2); transform: translateY(-1px); }
+
+    /* Photo grid inside service sections */
+    .svc-photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 220px;
+      gap: 10px;
+    }
+    .svc-photo {
+      border-radius: 10px; overflow: hidden; position: relative;
+      background: var(--navy3);
+    }
+    .svc-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .4s ease;
+    }
+    .svc-photo:hover img { transform: scale(1.04); }
+    .svc-photo.tall { grid-row: span 2; }
+    .svc-photo.wide { grid-column: span 2; }
+    .svc-photo.ph {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border: 2px dashed rgba(255,255,255,0.12); gap: 8px;
+      color: var(--muted); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.5px; text-align: center; padding: 16px;
+    }
+    .svc-photo.ph .ph-icon { font-size: 28px; opacity: 0.4; }
+    .gallery-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.78) 0%, transparent 100%);
+      padding: 28px 14px 12px;
+      font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.92);
+      pointer-events: none;
+    }
+
+    @media (max-width: 1024px) {
+      .svc-layout, .svc-layout.flip { grid-template-columns: 1fr; gap: 40px; }
+      .svc-layout.flip .svc-sidebar { order: 0; }
+      .svc-layout.flip .svc-photos { order: 0; }
+      .svc-photos { grid-template-columns: repeat(2, 1fr); }
+      .svc-photo.tall { grid-row: span 1; }
+      .svc-photo.wide { grid-column: span 2; }
+    }
+    @media (max-width: 600px) {
+      .svc-section { padding: 64px 24px; }
+      .svc-photos { grid-template-columns: 1fr; }
+      .svc-photo.wide { grid-column: span 1; }
+    }
+
+    /* ── PROJECT FREIGHT ── */
+    #project {
+      background: linear-gradient(180deg, transparent 0%, rgba(26,111,212,0.05) 50%, transparent 100%);
+      padding: 96px 48px;
+      max-width: 100%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    #project .inner { max-width: 1200px; margin: 0 auto; }
+
+    .project-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .project-features {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px;
+    }
+    .pf-item {
+      background: var(--navy2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .pf-item .pf-icon { font-size: 26px; margin-bottom: 12px; }
+    .pf-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .pf-item p { font-size: 13px; color: var(--muted2); line-height: 1.6; }
+
+    .project-callout {
+      background: linear-gradient(135deg, #1d2d48 0%, #152035 100%);
+      border: 1px solid rgba(26,111,212,0.25);
+      border-radius: 14px; padding: 44px;
+    }
+    .project-callout .qmark {
+      font-size: 56px; line-height: 1; font-weight: 800; color: rgba(26,111,212,0.25);
+      margin-bottom: 16px;
+    }
+    .project-callout blockquote {
+      font-size: 19px; font-style: italic; color: #d0dbe8;
+      line-height: 1.65; margin-bottom: 28px;
+    }
+    .callout-detail { font-size: 14px; color: var(--muted2); margin-bottom: 8px; display: flex; gap: 8px; align-items: flex-start; }
+    .callout-detail::before { content: '→'; color: var(--orange); font-weight: 700; flex-shrink: 0; }
+
+    /* ── CAPABILITIES ── */
+    #capabilities { padding-bottom: 0; }
+
+    .caps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      background: var(--border); border-radius: var(--radius); overflow: hidden;
+      margin-top: 48px;
+    }
+    .cap-item {
+      background: var(--navy2); padding: 36px 32px;
+    }
+    .cap-item .cap-num {
+      font-size: 40px; font-weight: 800; color: rgba(26,111,212,0.3);
+      letter-spacing: -2px; line-height: 1; margin-bottom: 12px;
+    }
+    .cap-item h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .cap-item p { font-size: 14px; color: var(--muted2); line-height: 1.6; }
+
+    /* ── BENNETT ── */
+    #bennett {
+      padding: 96px 48px;
+      max-width: 100%;
+      background: var(--navy2);
+      border-top: 1px solid var(--border);
+    }
+    #bennett .inner { max-width: 1200px; margin: 0 auto; }
+
+    .bennett-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; margin-top: 56px;
+    }
+    .bennett-logo-block {
+      background: linear-gradient(135deg, #1c2d46 0%, #131d30 100%);
+      border: 1px solid var(--border); border-radius: 14px; padding: 40px;
+      text-align: center;
+    }
+    .bennett-wordmark {
+      font-size: 34px; font-weight: 800; letter-spacing: -1px;
+      color: var(--white); margin-bottom: 4px;
+    }
+    .bennett-wordmark span { color: var(--orange); }
+    .bennett-sub { font-size: 12px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 32px; }
+    .bennett-stat-row { display: flex; gap: 2px; margin-top: 28px; }
+    .b-stat {
+      flex: 1; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 8px; padding: 18px 12px; text-align: center;
+    }
+    .b-stat .b-num { font-size: 24px; font-weight: 800; color: var(--orange); }
+    .b-stat .b-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .bennett-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(26,111,212,0.12); border: 1px solid rgba(26,111,212,0.3);
+      border-radius: 100px; padding: 6px 14px; font-size: 12px;
+      color: var(--orange2); font-weight: 600; margin-top: 20px;
+    }
+
+    .bennett-details h3 { font-size: 26px; font-weight: 800; margin-bottom: 16px; }
+    .bennett-details p { font-size: 15px; color: var(--muted2); line-height: 1.75; margin-bottom: 20px; }
+    .bennett-list { list-style: none; }
+    .bennett-list li {
+      display: flex; gap: 12px; align-items: flex-start;
+      font-size: 15px; color: #c0cedd; padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .bennett-list li:last-child { border-bottom: none; }
+    .bennett-list li::before { content: '✓'; color: var(--orange); font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── WHY PAKTEK ── */
+    #why { padding: 100px 56px; max-width: 1240px; margin: 0 auto; }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+      background: var(--border); border-radius: 16px; overflow: hidden;
+      margin-top: 48px;
+    }
+    .why-item {
+      background: var(--navy2); padding: 40px 44px;
+      display: flex; gap: 20px; transition: background .2s;
+    }
+    .why-item:hover { background: var(--navy3); }
+    .why-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(26,111,212,0.1); border-radius: 10px;
+      border: 1px solid rgba(26,111,212,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .why-item h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; color: var(--white); }
+    .why-item p { font-size: 14px; color: var(--muted2); line-height: 1.7; }
+
+    /* ── CTA STRIP ── */
+    #cta-strip {
+      background: linear-gradient(135deg, #1a6fd4 0%, #1455a8 100%);
+      padding: 72px 56px;
+    }
+    #cta-strip .inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+    }
+    #cta-strip h2 {
+      font-size: clamp(22px, 3vw, 36px); font-weight: 700;
+      letter-spacing: -0.5px; color: #fff; margin: 0;
+    }
+    #cta-strip p { font-size: 16px; color: rgba(255,255,255,0.72); margin-top: 8px; }
+    #cta-strip .cta-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .btn-white {
+      background: #fff; color: var(--blue);
+      padding: 14px 28px; border-radius: 9px; text-decoration: none;
+      font-weight: 600; font-size: 15px; transition: all .2s;
+    }
+    .btn-white:hover { background: #eef3ff; transform: translateY(-1px); }
+    .btn-ghost {
+      border: 1.5px solid rgba(255,255,255,0.45); color: #fff;
+      padding: 14px 28px; border-radius: 9px; text-decoration: none;
+      font-weight: 500; font-size: 15px; transition: all .2s;
+    }
+    .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+    /* ── CONTACT ── */
+    #contact { padding: 100px 56px; max-width: 1240px; margin: 0 auto; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; }
+
+    .contact-info h3 { font-size: 22px; font-weight: 700; margin-bottom: 28px; }
+    .contact-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 18px 0; border-bottom: 1px solid var(--border);
+    }
+    .contact-item:last-child { border-bottom: none; }
+    .c-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: rgba(26,111,212,0.1); border-radius: 10px;
+      border: 1px solid rgba(26,111,212,0.18);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .c-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; font-weight: 600; }
+    .c-value { font-size: 15px; color: var(--offwhite); font-weight: 500; }
+    .c-value a { color: var(--offwhite); text-decoration: none; }
+    .c-value a:hover { color: var(--blue3); }
+
+    .contact-form {
+      background: var(--navy2); border: 1px solid var(--border2);
+      border-radius: 16px; padding: 44px;
+    }
+    .contact-form h3 { font-size: 20px; font-weight: 700; margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block; font-size: 12px; font-weight: 600; color: var(--muted);
+      letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 9px;
+      color: var(--white); font-family: 'DM Sans', sans-serif;
+      font-size: 15px; padding: 12px 16px;
+      transition: border-color .2s; outline: none;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--blue);
+    }
+    .form-group select option { background: var(--navy2); }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    .form-submit {
+      width: 100%; background: var(--blue); color: #fff;
+      border: none; border-radius: 9px; padding: 15px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      transition: background .2s, transform .15s;
+      margin-top: 8px; letter-spacing: 0.3px;
+    }
+    .form-submit:hover { background: var(--blue2); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black); border-top: 1px solid var(--border);
+      padding: 64px 56px 40px;
+    }
+    .footer-grid {
+      max-width: 1240px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .logo-mark { margin-bottom: 16px; }
+    .footer-brand p { font-size: 14px; color: var(--muted2); line-height: 1.75; max-width: 280px; }
+    .footer-col h5 { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 12px; }
+    .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border); padding-top: 28px;
+      font-size: 13px; color: var(--muted2);
+    }
+    .footer-bottom a { color: var(--muted); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--white); }
+
+    /* ── HERO TRUCK ── */
+    .hero-truck-wrap {
+      width: 100%; max-width: 900px; margin: 48px auto 0;
+      opacity: 0.85;
+      filter: drop-shadow(0 8px 40px rgba(26,111,212,0.12));
+    }
+    .hero-truck-svg { width: 100%; height: auto; display: block; }
+
+    /* ── TICKER STRIP ── */
+    .ticker-strip {
+      background: var(--navy2);
+      border-top: 1px solid var(--border2);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden; white-space: nowrap;
+      padding: 12px 0;
+    }
+    .ticker-track {
+      display: inline-flex; gap: 0; align-items: center;
+      animation: ticker 45s linear infinite;
+    }
+    .ticker-track span {
+      font-size: 12px; font-weight: 500; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--muted); padding: 0 32px;
+      white-space: nowrap;
+    }
+    .ticker-track .sep {
+      color: var(--blue); font-size: 6px; padding: 0 4px; opacity: 0.7;
+    }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+
+
+
+    /* ── MARKET NEWS ── */
+    #market-news {
+      padding: 96px 48px;
+      max-width: 100%;
+      background: var(--navy2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    #market-news .inner { max-width: 1200px; margin: 0 auto; }
+    .news-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 40px; flex-wrap: wrap; gap: 16px;
+    }
+    .news-refresh-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(26,111,212,0.12); border: 1px solid rgba(26,111,212,0.3);
+      color: var(--orange2); padding: 10px 20px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; cursor: pointer; letter-spacing: 0.3px;
+      transition: background .2s, transform .15s; font-family: 'DM Sans', sans-serif;
+    }
+    .news-refresh-btn:hover { background: rgba(26,111,212,0.2); transform: translateY(-1px); }
+    .news-refresh-btn.loading { opacity: 0.6; pointer-events: none; }
+    .news-refresh-btn.loading svg { animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .news-card {
+      background: var(--navy3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: border-color .25s, transform .2s;
+      position: relative; overflow: hidden;
+    }
+    .news-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--orange);
+      transform: scaleX(0); transform-origin: left; transition: transform .3s;
+    }
+    .news-card:hover { border-color: rgba(26,111,212,0.3); transform: translateY(-2px); }
+    .news-card:hover::before { transform: scaleX(1); }
+    .news-card-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(26,111,212,0.12); border: 1px solid rgba(26,111,212,0.25);
+      color: var(--orange2); font-size: 11px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 100px; width: fit-content;
+    }
+    .news-card h4 { font-size: 16px; font-weight: 700; line-height: 1.4; color: var(--white); }
+    .news-card p { font-size: 14px; color: var(--muted2); line-height: 1.7; flex: 1; }
+    .news-card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: var(--muted); margin-top: 4px;
+      border-top: 1px solid rgba(255,255,255,0.05); padding-top: 12px;
+    }
+    .news-card-source { font-weight: 600; color: var(--orange2); font-size: 11px; letter-spacing: 0.5px; }
+    .news-featured {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;
+      background: linear-gradient(135deg, #1a2d48 0%, #131d30 100%);
+    }
+    .news-featured::before { transform: scaleX(1); height: 4px; }
+    .news-featured h4 { font-size: 22px; }
+    .news-skeleton { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skel-card {
+      background: var(--navy3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .skel-line {
+      background: rgba(255,255,255,0.07); border-radius: 4px;
+      animation: shimmer 1.5s ease-in-out infinite;
+    }
+    @keyframes shimmer { 0%,100%{opacity:.4} 50%{opacity:.9} }
+    .news-timestamp { font-size: 12px; color: var(--muted); margin-top: 20px; text-align: right; font-style: italic; }
+    .news-error {
+      background: rgba(26,111,212,0.08); border: 1px solid rgba(26,111,212,0.2);
+      border-radius: 12px; padding: 32px; text-align: center; color: var(--muted); font-size: 15px;
+    }
+
+    @media (max-width: 900px) {
+      #market-news { padding: 64px 24px; }
+      .news-grid, .news-skeleton { grid-template-columns: 1fr; }
+      .news-featured { grid-template-columns: 1fr; grid-column: 1; }
+    }
+    @media (min-width: 901px) and (max-width: 1100px) {
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      section { padding: 64px 24px; }
+      #project, #bennett, #cta-strip, footer { padding-left: 24px; padding-right: 24px; }
+      #contact { padding: 64px 24px; }
+      #why { padding: 64px 24px; }
+      #capabilities { padding: 64px 24px 0; }
+      h1 { letter-spacing: -1.5px; }
+      .hero-stats { flex-wrap: wrap; }
+      .stat { flex: 1 1 40%; border-right: none; border-bottom: 1px solid var(--border); }
+      .project-grid { grid-template-columns: 1fr; gap: 40px; }
+      .project-features { grid-template-columns: 1fr; }
+      .caps-grid { grid-template-columns: 1fr; }
+      .bennett-grid { grid-template-columns: 1fr; gap: 40px; }
+      .why-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      #cta-strip .inner { flex-direction: column; align-items: flex-start; }
+      .service-card.featured { grid-column: 1; grid-template-columns: 1fr; gap: 28px; }
+      .why-item { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">PT</div>
+    <div>
+      <div class="logo-text">PakTek</div>
+      <div class="logo-sub">Heavy Haul · Van · Medical Freight</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#heavy-haul">Heavy Haul</a></li>
+    <li><a href="#dry-van">Dry Van</a></li>
+    <li><a href="#tradeshow">Trade Show</a></li>
+    <li><a href="#van">Medical</a></li>
+    <li><a href="#market-news">Market News</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:7634216969" class="nav-cta">Call 763-421-6969</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-badge"><span class="dot"></span>Heavy Haul · Van · Medical Equipment Transport</div>
+
+  <h1>Freight That Demands<br /><span class="accent">Real Expertise.</span></h1>
+
+  <p class="hero-sub">
+    PakTek specializes in the moves others turn down — 400,000-lb oversized industrial loads, white-glove MRI transport, and everything in between. One agency, built for complex freight.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Get a Quote</a>
+    <a href="#services" class="btn-secondary">Our Services</a>
+  </div>
+
+  <!-- Hero Truck SVG Illustration -->
+  <div class="hero-truck-wrap">
+    <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" class="hero-truck-svg" aria-hidden="true">
+      <!-- Road -->
+      <rect x="0" y="175" width="900" height="45" fill="rgba(255,255,255,0.04)" rx="4"/>
+      <!-- Road markings -->
+      <rect x="60" y="195" width="60" height="6" fill="rgba(255,255,255,0.08)" rx="3"/>
+      <rect x="180" y="195" width="60" height="6" fill="rgba(255,255,255,0.08)" rx="3"/>
+      <rect x="300" y="195" width="60" height="6" fill="rgba(255,255,255,0.08)" rx="3"/>
+      <rect x="420" y="195" width="60" height="6" fill="rgba(255,255,255,0.08)" rx="3"/>
+      <rect x="540" y="195" width="60" height="6" fill="rgba(255,255,255,0.08)" rx="3"/>
+      <rect x="660" y="195" width="60" height="6" fill="rgba(255,255,255,0.08)" rx="3"/>
+      <rect x="780" y="195" width="60" height="6" fill="rgba(255,255,255,0.08)" rx="3"/>
+
+      <!-- TRAILER BODY -->
+      <rect x="120" y="90" width="580" height="82" rx="6" fill="#1a2d48" stroke="rgba(26,111,212,0.5)" stroke-width="1.5"/>
+      <!-- Trailer ribs -->
+      <line x1="200" y1="92" x2="200" y2="170" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="280" y1="92" x2="280" y2="170" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="360" y1="92" x2="360" y2="170" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="440" y1="92" x2="440" y2="170" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="520" y1="92" x2="520" y2="170" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="600" y1="92" x2="600" y2="170" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <!-- Trailer doors -->
+      <line x1="690" y1="92" x2="690" y2="170" stroke="rgba(26,111,212,0.4)" stroke-width="2"/>
+      <rect x="693" y="92" width="5" height="78" rx="1" fill="rgba(26,111,212,0.15)"/>
+      <!-- Blue stripe on trailer -->
+      <rect x="120" y="148" width="580" height="8" fill="rgba(26,111,212,0.25)" rx="0"/>
+      <!-- PAKTEK text on trailer -->
+      <text x="390" y="138" text-anchor="middle" font-family="'DM Sans', sans-serif" font-weight="900" font-size="22" fill="rgba(255,255,255,0.12)" letter-spacing="6">PAKTEK LLC</text>
+      <!-- Trailer undercarriage -->
+      <rect x="120" y="170" width="580" height="6" rx="2" fill="rgba(0,0,0,0.3)"/>
+
+      <!-- CAB -->
+      <rect x="710" y="105" width="140" height="67" rx="8" fill="#1c3050" stroke="rgba(26,111,212,0.6)" stroke-width="1.5"/>
+      <!-- Cab roof fairing -->
+      <path d="M720 105 Q730 78 780 74 Q830 72 845 105 Z" fill="#1c3050" stroke="rgba(26,111,212,0.4)" stroke-width="1"/>
+      <!-- Windshield -->
+      <rect x="730" y="112" width="70" height="42" rx="4" fill="rgba(100,180,255,0.12)" stroke="rgba(100,180,255,0.2)" stroke-width="1"/>
+      <!-- Windshield reflection -->
+      <path d="M734 116 L758 116 L752 152 L736 152 Z" fill="rgba(100,180,255,0.06)"/>
+      <!-- Side door window -->
+      <rect x="806" y="115" width="36" height="30" rx="3" fill="rgba(100,180,255,0.1)" stroke="rgba(100,180,255,0.15)" stroke-width="1"/>
+      <!-- Cab door line -->
+      <line x1="803" y1="108" x2="803" y2="170" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+      <!-- Headlights -->
+      <rect x="843" y="130" width="8" height="12" rx="2" fill="rgba(200,220,255,0.8)"/>
+      <rect x="843" y="148" width="8" height="8" rx="1" fill="rgba(77,158,245,0.9)"/>
+      <!-- Grill -->
+      <rect x="843" y="118" width="8" height="10" rx="1" fill="rgba(255,255,255,0.1)"/>
+      <line x1="844" y1="120" x2="844" y2="127" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+      <line x1="847" y1="120" x2="847" y2="127" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+      <line x1="850" y1="120" x2="850" y2="127" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+      <!-- Exhaust stacks -->
+      <rect x="726" y="78" width="6" height="28" rx="2" fill="rgba(255,255,255,0.15)"/>
+      <rect x="736" y="82" width="6" height="24" rx="2" fill="rgba(255,255,255,0.12)"/>
+      <!-- Smoke puffs -->
+      <circle cx="729" cy="73" r="5" fill="rgba(255,255,255,0.05)"/>
+      <circle cx="726" cy="66" r="7" fill="rgba(255,255,255,0.03)"/>
+      <circle cx="732" cy="60" r="9" fill="rgba(255,255,255,0.02)"/>
+
+      <!-- Axles and wheels — trailer rear -->
+      <rect x="145" y="165" width="80" height="14" rx="3" fill="rgba(0,0,0,0.5)"/>
+      <circle cx="155" cy="176" r="13" fill="#111" stroke="rgba(77,158,245,0.6)" stroke-width="2"/>
+      <circle cx="155" cy="176" r="6" fill="#1a2d48"/>
+      <circle cx="215" cy="176" r="13" fill="#111" stroke="rgba(77,158,245,0.6)" stroke-width="2"/>
+      <circle cx="215" cy="176" r="6" fill="#1a2d48"/>
+
+      <!-- Axles — trailer mid -->
+      <rect x="325" y="165" width="80" height="14" rx="3" fill="rgba(0,0,0,0.5)"/>
+      <circle cx="335" cy="176" r="13" fill="#111" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+      <circle cx="335" cy="176" r="6" fill="#1a2d48"/>
+      <circle cx="395" cy="176" r="13" fill="#111" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+      <circle cx="395" cy="176" r="6" fill="#1a2d48"/>
+
+      <!-- Cab drive wheels -->
+      <rect x="740" y="165" width="90" height="14" rx="3" fill="rgba(0,0,0,0.5)"/>
+      <circle cx="752" cy="177" r="14" fill="#111" stroke="rgba(77,158,245,0.8)" stroke-width="2.5"/>
+      <circle cx="752" cy="177" r="6" fill="#1a2d48"/>
+      <circle cx="818" cy="177" r="14" fill="#111" stroke="rgba(77,158,245,0.8)" stroke-width="2.5"/>
+      <circle cx="818" cy="177" r="6" fill="#1a2d48"/>
+
+      <!-- Steer axle wheel -->
+      <circle cx="855" cy="177" r="12" fill="#111" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+      <circle cx="855" cy="177" r="5" fill="#1a2d48"/>
+
+      <!-- Fifth wheel / kingpin area -->
+      <rect x="698" y="162" width="16" height="10" rx="2" fill="rgba(255,255,255,0.1)"/>
+
+      <!-- Speed lines (motion effect) -->
+      <line x1="0" y1="130" x2="100" y2="130" stroke="rgba(26,111,212,0.15)" stroke-width="2"/>
+      <line x1="0" y1="145" x2="80" y2="145" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="0" y1="120" x2="60" y2="120" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">400K</div>
+      <div class="stat-label">lbs max capacity</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2,500+</div>
+      <div class="stat-label">asset trucks</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">20K+</div>
+      <div class="stat-label">brokered vehicles</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">years experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER STRIP -->
+<div class="ticker-strip">
+  <div class="ticker-track">
+    <span>🚛 Heavy Haul Specialists</span>
+    <span class="sep">◆</span>
+    <span>Up to 400,000 lbs</span>
+    <span class="sep">◆</span>
+    <span>19-Axle Configurations</span>
+    <span class="sep">◆</span>
+    <span>White-Glove Van Freight</span>
+    <span class="sep">◆</span>
+    <span>Authorized Bennett Agent</span>
+    <span class="sep">◆</span>
+    <span>MacroPoint GPS Tracking</span>
+    <span class="sep">◆</span>
+    <span>US · Canada · Mexico</span>
+    <span class="sep">◆</span>
+    <span>24/7 Dedicated Planner</span>
+    <span class="sep">◆</span>
+    <span>MRI &amp; Medical Equipment</span>
+    <span class="sep">◆</span>
+    <span>Multi-State Permitting</span>
+    <span class="sep">◆</span>
+    <span>🚛 Heavy Haul Specialists</span>
+    <span class="sep">◆</span>
+    <span>Up to 400,000 lbs</span>
+    <span class="sep">◆</span>
+    <span>19-Axle Configurations</span>
+    <span class="sep">◆</span>
+    <span>White-Glove Van Freight</span>
+    <span class="sep">◆</span>
+    <span>Authorized Bennett Agent</span>
+    <span class="sep">◆</span>
+    <span>MacroPoint GPS Tracking</span>
+    <span class="sep">◆</span>
+    <span>US · Canada · Mexico</span>
+    <span class="sep">◆</span>
+    <span>24/7 Dedicated Planner</span>
+    <span class="sep">◆</span>
+    <span>MRI &amp; Medical Equipment</span>
+    <span class="sep">◆</span>
+    <span>Multi-State Permitting</span>
+    <span class="sep">◆</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">What We Haul</div>
+  <h2>Two Specialties. One Agency.</h2>
+  <p class="section-lead">From 400,000-lb heavy haul to white-glove MRI moves — PakTek handles freight that demands expertise at both ends of the weight spectrum.</p>
+
+  <div class="services-grid">
+
+    <!-- Featured: Heavy Haul -->
+    <div class="service-card featured">
+      <div>
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 18V10H18V18" stroke="#1a6fd4" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="2" y="14" width="16" height="4" rx="1" fill="rgba(26,111,212,0.2)" stroke="#1a6fd4" stroke-width="1.5"/>
+            <path d="M18 11h5l3 4v3H18V11Z" fill="rgba(26,111,212,0.15)" stroke="#1a6fd4" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="6" cy="20" r="2.5" fill="#0b1120" stroke="#1a6fd4" stroke-width="1.8"/>
+            <circle cx="14" cy="20" r="2.5" fill="#0b1120" stroke="#1a6fd4" stroke-width="1.8"/>
+            <circle cx="22" cy="20" r="2.5" fill="#0b1120" stroke="#1a6fd4" stroke-width="1.8"/>
+            <!-- extra axles for heavy haul -->
+            <line x1="4" y1="20" x2="20" y2="20" stroke="#1a6fd4" stroke-width="1" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="service-tags" style="margin-bottom:16px;">
+          <span class="tag hot">Primary Specialty</span>
+          <span class="tag">Oversized</span>
+          <span class="tag">Multi-Axle</span>
+        </div>
+        <h3 style="font-size:28px;">Heavy Haul</h3>
+        <p style="font-size:16px;">When the freight is too big, too heavy, or too complex for a standard truck — this is where we live. PakTek specializes in oversized loads that require precision routing, permitting, and specialized equipment configurations up to 19 axles.</p>
+        <div class="service-tags">
+          <span class="tag">Up to 400,000 lbs</span>
+          <span class="tag">Up to 19 axles</span>
+          <span class="tag">Multi-state permits</span>
+          <span class="tag">Pilot cars</span>
+          <span class="tag">Route surveys</span>
+        </div>
+      </div>
+      <ul class="service-specs" style="font-size:15px;">
+        <li>Dedicated permit experts handling all multi-state regulatory requirements</li>
+        <li>Specialized trailer configurations: lowboy, RGN, stretch, and multi-axle</li>
+        <li>Oversized load route surveys and bridge analysis</li>
+        <li>Pilot and escort car coordination</li>
+        <li>Utility and infrastructure clearance management</li>
+        <li>Real-time GPS tracking via MacroPoint on every load</li>
+        <li>24/7 dedicated planner stays on your load start to finish</li>
+      </ul>
+    </div>
+
+    <!-- Flatbed / Stepdeck -->
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="13" width="18" height="3" rx="1" fill="rgba(26,111,212,0.2)" stroke="#1a6fd4" stroke-width="1.5"/>
+          <path d="M20 12h5l2 4H20V12Z" fill="rgba(26,111,212,0.15)" stroke="#1a6fd4" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="6" cy="19" r="2.5" fill="#0b1120" stroke="#1a6fd4" stroke-width="1.8"/>
+          <circle cx="22" cy="19" r="2.5" fill="#0b1120" stroke="#1a6fd4" stroke-width="1.8"/>
+          <!-- load on flatbed -->
+          <rect x="5" y="9" width="12" height="4" rx="1" fill="rgba(26,111,212,0.3)" stroke="#1a6fd4" stroke-width="1"/>
+          <!-- tie-down straps -->
+          <line x1="8" y1="9" x2="7" y2="16" stroke="#1a6fd4" stroke-width="1" opacity="0.6"/>
+          <line x1="14" y1="9" x2="15" y2="16" stroke="#1a6fd4" stroke-width="1" opacity="0.6"/>
+        </svg>
+      </div>
+      <h3>Flatbed &amp; Stepdeck</h3>
+      <p>Legal and over-dimensional flatbed and stepdeck solutions for industrial, construction, and manufacturing freight. We handle all load securement, tarping, and compliance so you don't have to think about it.</p>
+      <div class="service-tags">
+        <span class="tag">40K – 400K lbs</span>
+        <span class="tag">Tarping &amp; binding</span>
+        <span class="tag">OD loads</span>
+        <span class="tag">Team drivers</span>
+        <span class="tag">Permit acquisition</span>
+      </div>
+    </div>
+
+    <!-- Project Freight -->
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="9" width="24" height="11" rx="2" fill="rgba(26,111,212,0.15)" stroke="#1a6fd4" stroke-width="1.5"/>
+          <circle cx="7" cy="22" r="2.5" fill="#0b1120" stroke="#1a6fd4" stroke-width="1.8"/>
+          <circle cx="21" cy="22" r="2.5" fill="#0b1120" stroke="#1a6fd4" stroke-width="1.8"/>
+          <!-- route dots -->
+          <circle cx="7" cy="5" r="1.5" fill="#1a6fd4"/>
+          <circle cx="14" cy="3" r="1.5" fill="#1a6fd4" opacity="0.6"/>
+          <circle cx="21" cy="5" r="1.5" fill="#1a6fd4"/>
+          <path d="M7 5 Q14 2 21 5" stroke="#1a6fd4" stroke-width="1" stroke-dasharray="2 2" fill="none" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="service-tags" style="margin-bottom: 14px;"><span class="tag hot">Specialty</span></div>
+      <h3>Project-Based Freight</h3>
+      <p>Multi-move, multi-leg, and time-sensitive project logistics. We manage the full lifecycle — planning, budgeting, scheduling, and execution — for industrial projects, plant relocations, and large capital equipment moves.</p>
+      <div class="service-tags">
+        <span class="tag">JIT programs</span>
+        <span class="tag">Project planning</span>
+        <span class="tag">Warehousing</span>
+        <span class="tag">Multi-move</span>
+      </div>
+    </div>
+
+    <!-- Van / Pad Wrap -->
+    <div class="service-card featured" style="grid-template-columns: 1fr 1fr;">
+      <div>
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="10" width="22" height="11" rx="3" fill="rgba(26,111,212,0.15)" stroke="#1a6fd4" stroke-width="1.5"/>
+            <path d="M24 14h2v4h-2" stroke="#1a6fd4" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="7" cy="23" r="2.5" fill="#0b1120" stroke="#1a6fd4" stroke-width="1.8"/>
+            <circle cx="19" cy="23" r="2.5" fill="#0b1120" stroke="#1a6fd4" stroke-width="1.8"/>
+            <!-- blanket wrap lines -->
+            <line x1="8" y1="10" x2="8" y2="21" stroke="#1a6fd4" stroke-width="1" opacity="0.3"/>
+            <line x1="14" y1="10" x2="14" y2="21" stroke="#1a6fd4" stroke-width="1" opacity="0.3"/>
+            <line x1="20" y1="10" x2="20" y2="21" stroke="#1a6fd4" stroke-width="1" opacity="0.3"/>
+            <!-- cross/medical symbol hint -->
+            <circle cx="14" cy="15.5" r="3" fill="rgba(26,111,212,0.15)" stroke="#1a6fd4" stroke-width="1"/>
+            <line x1="14" y1="13.5" x2="14" y2="17.5" stroke="#1a6fd4" stroke-width="1.2"/>
+            <line x1="12" y1="15.5" x2="16" y2="15.5" stroke="#1a6fd4" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="service-tags" style="margin-bottom:16px;">
+          <span class="tag hot">White Glove</span>
+          <span class="tag">Medical</span>
+          <span class="tag">Lab</span>
+        </div>
+        <h3 style="font-size:28px;">Van &amp; Medical Equipment</h3>
+        <p style="font-size:16px;">Precision transport for the freight that can't afford a scratch. We specialize in MRI machines, hospital beds, surgical suites, laboratory furniture, and high-value specialty cargo — protected by blanket wrap, climate-stable vans, and white-glove handling from dock to final placement.</p>
+        <div class="service-tags">
+          <span class="tag">MRI &amp; CT scanners</span>
+          <span class="tag">Hospital beds</span>
+          <span class="tag">Lab furniture</span>
+          <span class="tag">Surgical equipment</span>
+          <span class="tag">Trade show</span>
+          <span class="tag">Final mile</span>
+          <span class="tag">Expedited</span>
+        </div>
+      </div>
+      <ul class="service-specs" style="font-size:15px;">
+        <li>Full blanket-wrap and pad protection — zero contact with metal surfaces</li>
+        <li>Lift gate, pallet jack, and ramp service for heavy medical units</li>
+        <li>Inside delivery and room-of-choice placement available</li>
+        <li>Temperature-stable enclosed vans for sensitive electronics &amp; imaging equipment</li>
+        <li>White-glove unpacking and debris removal on request</li>
+        <li>Trade show setup &amp; convention center delivery expertise</li>
+        <li>Coordinated hospital and clinical facility delivery scheduling</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1 — HEAVY HAUL
+     ═══════════════════════════════════════════ -->
+<div id="heavy-haul" class="svc-section">
+  <div class="svc-inner">
+    <div class="section-tag">Heavy Haul</div>
+    <h2>Oversized. Over-Dimensional.<br />Over-Weight. No Problem.</h2>
+    <p class="section-lead">From military hardware to space flight components — PakTek specializes in loads that demand permits, pilots, multi-axle configurations, and a planner who knows what they're doing.</p>
+
+    <div class="svc-layout flip">
+      <div class="svc-sidebar">
+        <h3>What We Move</h3>
+        <ul class="svc-spec-list">
+          <li>Industrial machinery &amp; transformers up to 400,000 lbs</li>
+          <li>Military vehicles, helicopters &amp; aerospace hardware</li>
+          <li>Reactors, pressure vessels &amp; large fabrications</li>
+          <li>Wind energy components — blades, nacelles, towers</li>
+          <li>Construction equipment — cranes, excavators, drilling rigs</li>
+          <li>Multi-state permitting &amp; pilot car coordination</li>
+          <li>Up to 19-axle configurations for extreme weight</li>
+          <li>Route surveys, bridge analysis &amp; utility clearance</li>
+          <li>24/7 dedicated planner on every load</li>
+        </ul>
+        <a href="#contact" class="svc-cta-link">Get a Heavy Haul Quote →</a>
+      </div>
+
+      <div class="svc-photos">
+        <div class="svc-photo tall">
+          <img src="img/p21_img0.jpeg" alt="US Navy drone oversized shipment on flatbed" loading="lazy" />
+          <div class="gallery-caption">US Navy Drone — Oversized Flatbed</div>
+        </div>
+        <div class="svc-photo">
+          <img src="img/p18_img0.jpeg" alt="Space flight hardware on multi-axle trailer" loading="lazy" />
+          <div class="gallery-caption">Space Flight Hardware Transport</div>
+        </div>
+        <div class="svc-photo">
+          <img src="img/p24_img1.jpeg" alt="Military helicopter on flatbed" loading="lazy" />
+          <div class="gallery-caption">Rotary Wing — Helicopter Shipment</div>
+        </div>
+        <div class="svc-photo wide">
+          <img src="img/p23_img2.jpeg" alt="Military armored vehicles on multi-axle trailer" loading="lazy" />
+          <div class="gallery-caption">Military Vehicle Convoy — Multi-Axle</div>
+        </div>
+        <div class="svc-photo">
+          <img src="img/p7_img7.jpeg" alt="Oversize industrial load multi-axle" loading="lazy" />
+          <div class="gallery-caption">Over-Dimensional Industrial Load</div>
+        </div>
+        <div class="svc-photo">
+          <img src="img/p17_img0.jpeg" alt="Bennett oversize transport Vandenberg Space Force Base" loading="lazy" />
+          <div class="gallery-caption">Space Force Base — Oversize Delivery</div>
+        </div>
+        <div class="svc-photo">
+          <img src="img/p18_img3.jpeg" alt="Industrial tank oversize load flatbed" loading="lazy" />
+          <div class="gallery-caption">Industrial Tank — Oversize Flatbed</div>
+        </div>
+        <div class="svc-photo">
+          <img src="img/p23_img0.jpeg" alt="Military tank on lowboy trailer" loading="lazy" />
+          <div class="gallery-caption">Lowboy — Military Tank Transport</div>
+        </div>
+        <div class="svc-photo">
+          <img src="img/p25_img1.jpeg" alt="Over-dimensional multi-axle load" loading="lazy" />
+          <div class="gallery-caption">Over-Dimensional Multi-Axle</div>
+        </div>
+        <div class="svc-photo wide">
+          <img src="img/landstar_flatbed.jpg" alt="Landstar Peterbilt flatbed heavy haul truck" loading="lazy" />
+          <div class="gallery-caption">Landstar Flatbed — Specialized Equipment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2 — DRY VAN
+     ═══════════════════════════════════════════ -->
+<div id="dry-van" class="svc-section alt-bg">
+  <div class="svc-inner">
+    <div class="section-tag">Dry Van</div>
+    <h2>Enclosed. Protected.<br />On Time, Every Time.</h2>
+    <p class="section-lead">Our dry van network covers the continental US, Canada, and Mexico with a vetted fleet of owner-operators running modern 53-foot trailers. Full truckloads, partial loads, team drivers, and expedited service available.</p>
+
+    <div class="svc-layout">
+      <div class="svc-sidebar">
+        <h3>Van Capabilities</h3>
+        <ul class="svc-spec-list">
+          <li>53-ft dry vans — standard and high-cube</li>
+          <li>Team drivers for time-critical expedited loads</li>
+          <li>Temperature-stable enclosed freight protection</li>
+          <li>Full truckload (FTL) and partial (LTL/volume)</li>
+          <li>Drop trailer programs available</li>
+          <li>MacroPoint GPS tracking on every load</li>
+          <li>Continental US, Canada &amp; Mexico coverage</li>
+          <li>Blanket-wrap &amp; pad service for sensitive cargo</li>
+          <li>Lift gate and inside delivery coordination</li>
+        </ul>
+        <a href="#contact" class="svc-cta-link">Get a Van Quote →</a>
+      </div>
+
+      <div class="svc-photos">
+        <div class="svc-photo tall">
+          <img src="img/ls_pdf_p1_0.jpeg" alt="Enclosed freight truck on open highway" loading="lazy" />
+          <div class="gallery-caption">Enclosed Freight — Nationwide Coverage</div>
+        </div>
+        <div class="svc-photo">
+          <img src="img/ls_pdf_p4_0.jpeg" alt="White enclosed freight truck at distribution facility" loading="lazy" />
+          <div class="gallery-caption">Expedited Van Service — Direct Delivery</div>
+        </div>
+        <div class="svc-photo">
+          <img src="img/ls_pdf_p3_6.jpeg" alt="Clean interior of 53-foot dry van trailer" loading="lazy" />
+          <div class="gallery-caption">53' Air-Ride Dry Van — Clean &amp; Secure</div>
+        </div>
+        <div class="svc-photo wide">
+          <img src="img/ls_pdf_p2_1.jpeg" alt="Dry van semi trucks — fleet overview" loading="lazy" style="object-position: center 30%;" />
+          <div class="gallery-caption">Full Truckload &amp; Partial Loads Available</div>
+        </div>
+        <div class="svc-photo">
+          <img src="img/ls_pdf_p3_7.jpeg" alt="Van trailer interior with blanket wrap protection" loading="lazy" />
+          <div class="gallery-caption">Blanket Wrap — White Glove Protection</div>
+        </div>
+        <div class="svc-photo">
+          <img src="img/ls_pdf_p2_2.jpeg" alt="Freight loading and van trailer operations" loading="lazy" />
+          <div class="gallery-caption">Air &amp; Ground Freight Coordination</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3 — TRADE SHOW & EXHIBIT
+     ═══════════════════════════════════════════ -->
+<div id="tradeshow" class="svc-section dark-bg">
+  <div class="svc-inner">
+    <div class="section-tag">Trade Show &amp; Exhibit</div>
+    <h2>Booth Freight That<br />Shows Up Ready.</h2>
+    <p class="section-lead">Convention centers, exhibit halls, and product launches run on tight schedules. PakTek coordinates exhibit freight from warehouse to show floor — on time, undamaged, and set up for success.</p>
+
+    <div class="svc-layout flip">
+      <div class="svc-sidebar">
+        <h3>What We Handle</h3>
+        <ul class="svc-spec-list">
+          <li>Convention center inbound &amp; outbound freight</li>
+          <li>Booth components, displays &amp; modular structures</li>
+          <li>AV equipment, lighting rigs &amp; staging systems</li>
+          <li>Blanket-wrap protection for high-finish surfaces</li>
+          <li>Time-definite delivery to show floor move-in windows</li>
+          <li>Coordinated pickup after show close</li>
+          <li>Nationwide coverage — all major convention markets</li>
+          <li>Last-minute and expedited service available</li>
+        </ul>
+        <a href="#contact" class="svc-cta-link">Get a Trade Show Quote →</a>
+      </div>
+
+      <div class="svc-photos">
+        <div class="svc-photo tall">
+          <img
+            src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=700&q=80"
+            alt="Enclosed freight van truck on highway"
+            loading="lazy"
+          />
+          <div class="gallery-caption">Enclosed Van — Convention Center Run</div>
+        </div>
+        <div class="svc-photo">
+          <img
+            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80"
+            alt="Semi truck loading dock freight operation"
+            loading="lazy"
+          />
+          <div class="gallery-caption">Loading Dock — Exhibit Freight Staging</div>
+        </div>
+        <div class="svc-photo">
+          <img
+            src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=700&q=80"
+            alt="Semi trucks in freight yard at dusk"
+            loading="lazy"
+          />
+          <div class="gallery-caption">Nationwide Van Fleet — Always Moving</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4 — MEDICAL & WHITE GLOVE VAN
+     ═══════════════════════════════════════════ -->
+<div id="van" class="svc-section">
+  <div class="svc-inner">
+    <div class="section-tag">Medical &amp; White-Glove Van</div>
+    <h2>MRI Machines. Hospital Beds.<br />Lab Furniture. Done Right.</h2>
+    <p class="section-lead">Healthcare facilities and research institutions trust PakTek to move equipment that cannot be damaged, delayed, or mishandled. We treat every piece like it belongs in a cleanroom.</p>
+
+    <div class="svc-layout">
+      <div class="svc-sidebar">
+        <h3>Specialty Items We Move</h3>
+        <ul class="svc-spec-list">
+          <li>MRI &amp; CT scanners — full blanket-wrap, vibration isolation</li>
+          <li>Hospital beds, patient lifts &amp; clinical furniture</li>
+          <li>Lab benches, fume hoods &amp; research equipment</li>
+          <li>Surgical tables &amp; sterilization systems</li>
+          <li>High-value diagnostic &amp; imaging equipment</li>
+          <li>Inside delivery, elevator coordination &amp; room placement</li>
+          <li>Scheduled clinical facility delivery windows</li>
+          <li>White-glove unpacking &amp; debris removal on request</li>
+        </ul>
+        <a href="#contact" class="svc-cta-link">Get a Medical Equipment Quote →</a>
+      </div>
+
+      <div class="svc-photos">
+        <div class="svc-photo tall">
+          <img
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=80"
+            alt="White enclosed freight van truck — white glove transport"
+            loading="lazy"
+          />
+          <div class="gallery-caption">White-Glove Enclosed Van — Medical Runs</div>
+        </div>
+        <div class="svc-photo">
+          <img
+            src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=700&q=80"
+            alt="Freight van rear doors open at loading dock"
+            loading="lazy"
+          />
+          <div class="gallery-caption">Lift Gate Service — Hospital Delivery</div>
+        </div>
+        <div class="svc-photo">
+          <img
+            src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&w=700&q=80"
+            alt="Truck driver in cab professional driver"
+            loading="lazy"
+          />
+          <div class="gallery-caption">Professional Drivers — White-Glove Certified</div>
+        </div>
+        <div class="svc-photo wide">
+          <img
+            src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1000&q=80"
+            alt="Enclosed vans lined up at freight facility"
+            loading="lazy"
+          />
+          <div class="gallery-caption">Enclosed Fleet — Temperature-Stable, Damage-Free</div>
+        </div>
+        <div class="svc-photo">
+          <img
+            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80"
+            alt="Freight loading dock operations"
+            loading="lazy"
+          />
+          <div class="gallery-caption">Inside Delivery &amp; Room Placement</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT FREIGHT SPOTLIGHT -->
+<div id="project">
+  <div class="inner">
+    <div class="project-grid">
+      <div>
+        <div class="section-tag">Project Logistics</div>
+        <h2>End-to-End Project Freight Management</h2>
+        <p class="section-lead">Complex industrial moves need more than a carrier — they need a logistics partner. PakTek manages your project freight from first plan to final delivery.</p>
+
+        <div class="project-features">
+          <div class="pf-item">
+            <div class="pf-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 24L14 4L24 24" stroke="#1a6fd4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <line x1="7" y1="18" x2="21" y2="18" stroke="#1a6fd4" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+                <circle cx="14" cy="4" r="2" fill="rgba(26,111,212,0.4)"/>
+                <circle cx="4" cy="24" r="2" fill="rgba(26,111,212,0.4)"/>
+                <circle cx="24" cy="24" r="2" fill="rgba(26,111,212,0.4)"/>
+              </svg>
+            </div>
+            <h4>Route Planning</h4>
+            <p>Detailed route surveys, bridge analysis, and permit routing for oversized moves.</p>
+          </div>
+          <div class="pf-item">
+            <div class="pf-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="20" height="20" rx="3" stroke="#1a6fd4" stroke-width="1.6"/>
+                <line x1="4" y1="10" x2="24" y2="10" stroke="#1a6fd4" stroke-width="1.5" opacity="0.6"/>
+                <line x1="10" y1="4" x2="10" y2="7" stroke="#1a6fd4" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="18" y1="4" x2="18" y2="7" stroke="#1a6fd4" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M10 16l3 3 5-5" stroke="#1a6fd4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Scheduling &amp; JIT</h4>
+            <p>Just-in-time delivery programs synchronized with your project timeline.</p>
+          </div>
+          <div class="pf-item">
+            <div class="pf-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="12" width="20" height="12" rx="2" stroke="#1a6fd4" stroke-width="1.6"/>
+                <path d="M8 12V8a6 6 0 0112 0v4" stroke="#1a6fd4" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                <rect x="10" y="16" width="8" height="4" rx="1" fill="rgba(26,111,212,0.2)" stroke="#1a6fd4" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <h4>Warehousing</h4>
+            <p>Staging and temporary storage solutions to support phased project delivery.</p>
+          </div>
+          <div class="pf-item">
+            <div class="pf-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="14" cy="14" r="9" stroke="#1a6fd4" stroke-width="1.6"/>
+                <path d="M10 14l3 3 5-5" stroke="#1a6fd4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 8v2M14 18v2M8 14H6M22 14h-2" stroke="#1a6fd4" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+              </svg>
+            </div>
+            <h4>Budget Management</h4>
+            <p>Transparent cost planning and budgeting support for capital projects.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-callout">
+        <div class="qmark">"</div>
+        <blockquote>Each planner stays on your load from pickup to delivery — one point of contact, complete accountability, zero guesswork.</blockquote>
+        <div class="callout-detail">Continental US, Canada &amp; Mexico coverage</div>
+        <div class="callout-detail">2,500+ asset trucks + 20,000+ brokered vehicles</div>
+        <div class="callout-detail">MacroPoint GPS tracking on every load, including brokered</div>
+        <div class="callout-detail">Safety consultations and on-site load securement support</div>
+        <div class="callout-detail">Strapping, chaining, and interstate permit compliance included</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="section-tag">Network &amp; Scale</div>
+  <h2>The Capacity to Deliver</h2>
+  <p class="section-lead">Our asset base and brokerage network give you access to the right equipment, anywhere in North America.</p>
+
+  <div class="caps-grid">
+    <div class="cap-item">
+      <div class="cap-num">2,500+</div>
+      <h4>Asset-Based Trucks</h4>
+      <p>Direct ownership of over 2,500 trucks gives us control, accountability, and reliability that pure brokers can't match.</p>
+    </div>
+    <div class="cap-item">
+      <div class="cap-num">20K+</div>
+      <h4>Brokered Network</h4>
+      <p>Access to more than 20,000 brokered vehicles across North America, all tracked via MacroPoint — so you always know where your freight is.</p>
+    </div>
+    <div class="cap-item">
+      <div class="cap-num">19</div>
+      <h4>Maximum Axle Config</h4>
+      <p>We configure up to 19-axle combinations for extreme-weight loads, meeting all state and federal weight distribution requirements.</p>
+    </div>
+    <div class="cap-item">
+      <div class="cap-num">400K</div>
+      <h4>lbs Max Capacity</h4>
+      <p>Our heavy haul capabilities extend to 400,000 pounds — handling the largest industrial equipment, transformers, reactors, and more.</p>
+    </div>
+    <div class="cap-item">
+      <div class="cap-num">3</div>
+      <h4>Countries Covered</h4>
+      <p>Seamless freight movement across the continental United States, Canada, and Mexico with full compliance support at every border.</p>
+    </div>
+    <div class="cap-item">
+      <div class="cap-num">40+</div>
+      <h4>Years of Experience</h4>
+      <p>Decades of specialized freight experience across heavy haul, project logistics, and oversized transport mean fewer surprises and better outcomes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENNETT MOTOR EXPRESS -->
+<div id="bennett">
+  <div class="inner">
+    <div class="section-tag">Our Carrier Partner</div>
+    <h2>PakTek + Bennett Motor Express</h2>
+    <p class="section-lead">PakTek is an authorized agent for Bennett Motor Express — one of America's premier flatbed and heavy haul carriers. Our partnership gives clients access to a national-scale fleet backed by 50+ years of industry expertise.</p>
+
+    <div class="bennett-grid">
+      <div>
+        <div class="bennett-logo-block">
+          <div class="bennett-wordmark"><span>Bennett</span> Motor Express</div>
+          <div class="bennett-sub">McDonough, Georgia · Est. 1974</div>
+          <div class="bennett-badge">★ Atlanta's #1 Woman-Owned Business</div>
+          <div class="bennett-stat-row">
+            <div class="b-stat"><div class="b-num">50+</div><div class="b-lbl">Years</div></div>
+            <div class="b-stat"><div class="b-num">4,500+</div><div class="b-lbl">Operators &amp; Staff</div></div>
+          </div>
+          <div class="bennett-stat-row" style="margin-top:2px;">
+            <div class="b-stat" style="flex:1;"><div class="b-num">US · CA · MX</div><div class="b-lbl">Service Area</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bennett-details">
+        <h3>Why the Bennett Partnership Matters</h3>
+        <p>Bennett Motor Express is one of the most respected names in open-deck and heavy haul trucking. With 50+ years of operational history, a safety-first culture, and a network of over 4,500 owner/operators, agents, and employees, Bennett brings the scale and credibility that complex freight demands.</p>
+        <p>As an authorized agent, PakTek gives you direct access to Bennett's fleet, capabilities, and carrier network — combined with our specialized expertise in heavy haul and project logistics.</p>
+
+        <ul class="bennett-list">
+          <li>Headquartered in McDonough, Georgia with national reach across the US, Canada, and Mexico</li>
+          <li>Specializes in flatbed, stepdeck, and open-deck freight — core to our service offering</li>
+          <li>Over 4,500 owner/operators, agents, and employees in the Bennett Family of Companies</li>
+          <li>Serves aerospace, agriculture, government/DOD, oil &amp; gas, and industrial markets</li>
+          <li>50+ years of proven safety culture and driver support programs</li>
+          <li>Woman-owned, privately held — consistent leadership and long-term commitment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY PAKTEK -->
+<section id="why">
+  <div class="section-tag">Why PakTek</div>
+  <h2>The Difference Is in the Details</h2>
+  <p class="section-lead">Anyone can find a truck. We do the work that protects your freight, your schedule, and your budget.</p>
+
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="11" r="8" stroke="#1a6fd4" stroke-width="1.6"/>
+          <circle cx="11" cy="11" r="3" fill="rgba(26,111,212,0.3)" stroke="#1a6fd4" stroke-width="1.2"/>
+          <line x1="11" y1="3" x2="11" y2="6" stroke="#1a6fd4" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="11" y1="16" x2="11" y2="19" stroke="#1a6fd4" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="3" y1="11" x2="6" y2="11" stroke="#1a6fd4" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="16" y1="11" x2="19" y2="11" stroke="#1a6fd4" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h4>Real-Time Visibility on Every Load</h4>
+        <p>Every shipment — asset or brokered — is tracked via the MacroPoint Load Tracking System. You always know exactly where your freight is.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="8" r="4" stroke="#1a6fd4" stroke-width="1.6"/>
+          <path d="M4 19c0-3.866 3.134-7 7-7h0c3.866 0 7 3.134 7 7" stroke="#1a6fd4" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- steering wheel hint -->
+          <circle cx="11" cy="8" r="1.5" fill="#1a6fd4" opacity="0.5"/>
+        </svg>
+      </div>
+      <div>
+        <h4>Dedicated Planner, Start to Finish</h4>
+        <p>One experienced planner stays on your load from origin to delivery. No handoffs, no dropped balls, no "I don't know who's handling that."</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="3" width="16" height="16" rx="2" stroke="#1a6fd4" stroke-width="1.6"/>
+          <line x1="7" y1="8" x2="15" y2="8" stroke="#1a6fd4" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="7" y1="11" x2="15" y2="11" stroke="#1a6fd4" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="7" y1="14" x2="11" y2="14" stroke="#1a6fd4" stroke-width="1.4" stroke-linecap="round"/>
+          <!-- checkmark -->
+          <path d="M12 14l2 2 3-3" stroke="#1a6fd4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h4>Permit Experts In-House</h4>
+        <p>Our team navigates multi-state permitting, weight limits, and dimensional regulations so your load moves legally and on time — every time.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="9" width="14" height="8" rx="1.5" stroke="#1a6fd4" stroke-width="1.5"/>
+          <path d="M16 11h3l2 3H16V11Z" stroke="#1a6fd4" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="5" cy="19" r="2" fill="#0b1120" stroke="#1a6fd4" stroke-width="1.4"/>
+          <circle cx="17" cy="19" r="2" fill="#0b1120" stroke="#1a6fd4" stroke-width="1.4"/>
+          <line x1="2" y1="9" x2="2" y2="6" stroke="#1a6fd4" stroke-width="1.2" opacity="0.5" stroke-dasharray="1.5 1.5"/>
+          <line x1="7" y1="9" x2="7" y2="5" stroke="#1a6fd4" stroke-width="1.2" opacity="0.5" stroke-dasharray="1.5 1.5"/>
+          <line x1="12" y1="9" x2="12" y2="6" stroke="#1a6fd4" stroke-width="1.2" opacity="0.5" stroke-dasharray="1.5 1.5"/>
+        </svg>
+      </div>
+      <div>
+        <h4>Asset + Brokerage Flexibility</h4>
+        <p>With 2,500+ asset trucks and 20,000+ brokered vehicles, we can always find the right equipment at the right price without compromising service.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11 2L13.5 7.5H19L14.5 11L16.5 17L11 13.5L5.5 17L7.5 11L3 7.5H8.5L11 2Z" stroke="#1a6fd4" stroke-width="1.5" stroke-linejoin="round" fill="rgba(26,111,212,0.1)"/>
+        </svg>
+      </div>
+      <div>
+        <h4>Safety &amp; Compliance First</h4>
+        <p>On-site safety consultations, load securement expertise, and strict regulatory compliance protect your freight and your liability.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="11" r="8" stroke="#1a6fd4" stroke-width="1.5"/>
+          <ellipse cx="11" cy="11" rx="4" ry="8" stroke="#1a6fd4" stroke-width="1.2" opacity="0.5"/>
+          <line x1="3" y1="11" x2="19" y2="11" stroke="#1a6fd4" stroke-width="1.2" opacity="0.5"/>
+          <line x1="11" y1="3" x2="11" y2="19" stroke="#1a6fd4" stroke-width="1.2" opacity="0.3"/>
+        </svg>
+      </div>
+      <div>
+        <h4>Cross-Border Capability</h4>
+        <p>We manage freight across the continental US, Canada, and Mexico with the documentation and compliance support needed at every border crossing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET NEWS -->
+<div id="market-news">
+  <div class="inner">
+    <div class="news-header">
+      <div class="news-header-left">
+        <div class="section-tag">Industry Intelligence</div>
+        <h2>Trucking Market News</h2>
+        <p class="section-lead" style="margin-bottom:0;">Live freight market updates — rates, regulations, and industry trends pulled fresh on every load.</p>
+      </div>
+      <button class="news-refresh-btn" id="news-refresh-btn" onclick="loadNews(true)">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" id="refresh-icon">
+          <path d="M1 7A6 6 0 0112.5 4M13 7A6 6 0 011.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M10 1l2.5 3-3 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 9.5L1.5 13l-3-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Refresh News
+      </button>
+    </div>
+
+    <div id="news-content">
+      <!-- Skeleton loader -->
+      <div class="news-skeleton" id="news-skeleton">
+        <div class="skel-card">
+          <div class="skel-line" style="height:20px;width:60%;"></div>
+          <div class="skel-line" style="height:16px;width:85%;"></div>
+          <div class="skel-line" style="height:16px;width:70%;"></div>
+          <div class="skel-line" style="height:14px;width:90%;margin-top:4px;"></div>
+          <div class="skel-line" style="height:14px;width:75%;"></div>
+          <div class="skel-line" style="height:14px;width:80%;"></div>
+        </div>
+        <div class="skel-card">
+          <div class="skel-line" style="height:20px;width:55%;"></div>
+          <div class="skel-line" style="height:16px;width:90%;"></div>
+          <div class="skel-line" style="height:16px;width:65%;"></div>
+          <div class="skel-line" style="height:14px;width:85%;margin-top:4px;"></div>
+          <div class="skel-line" style="height:14px;width:70%;"></div>
+          <div class="skel-line" style="height:14px;width:80%;"></div>
+        </div>
+        <div class="skel-card">
+          <div class="skel-line" style="height:20px;width:65%;"></div>
+          <div class="skel-line" style="height:16px;width:80%;"></div>
+          <div class="skel-line" style="height:16px;width:75%;"></div>
+          <div class="skel-line" style="height:14px;width:90%;margin-top:4px;"></div>
+          <div class="skel-line" style="height:14px;width:65%;"></div>
+          <div class="skel-line" style="height:14px;width:78%;"></div>
+        </div>
+      </div>
+      <div id="news-grid-wrap" style="display:none;"></div>
+    </div>
+    <div class="news-timestamp" id="news-timestamp"></div>
+  </div>
+</div>
+
+<!-- CTA STRIP -->
+<div id="cta-strip">
+  <div class="inner">
+    <div>
+      <h2>Heavy Haul or White Glove — We've Got It.</h2>
+      <p>400,000-lb industrial loads or a single MRI machine — tell us what you need to move.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="#contact" class="btn-white">Get a Free Quote</a>
+      <a href="tel:7634216969" class="btn-ghost">Call 763-421-6969</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Get in Touch</div>
+  <h2>Let's Talk About Your Freight</h2>
+  <p class="section-lead">Whether it's a single heavy haul or a multi-phase project, we're ready to build a plan around your load.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Contact Information</h3>
+
+      <div class="contact-item">
+        <div class="c-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 2C7.24 2 5 4.24 5 7c0 3.75 5 11 5 11s5-7.25 5-11c0-2.76-2.24-5-5-5Z" stroke="#1a6fd4" stroke-width="1.6" fill="rgba(26,111,212,0.15)"/>
+            <circle cx="10" cy="7" r="2" stroke="#1a6fd4" stroke-width="1.4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="c-label">Office</div>
+          <div class="c-value">12 Bridge Square, Suite 207<br />Anoka, MN 55303</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="c-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.5 3.5C6.5 3.5 5 5 4.5 7.5C4 10 5.5 13 8 15.5C10.5 18 13.5 19.5 16 19C18.5 18.5 19.5 17 19.5 17L17 14.5L14.5 16.5C14.5 16.5 12 15.5 10 13.5C8 11.5 7 9 7 9L9 6.5L6.5 3.5Z" stroke="#1a6fd4" stroke-width="1.5" stroke-linejoin="round" fill="rgba(26,111,212,0.1)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="c-label">Phone</div>
+          <div class="c-value"><a href="tel:7634216969">763-421-6969</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="c-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="5" width="16" height="12" rx="2" stroke="#1a6fd4" stroke-width="1.5" fill="rgba(26,111,212,0.1)"/>
+            <path d="M4 6l6 5 6-5" stroke="#1a6fd4" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="13" y1="12" x2="17" y2="12" stroke="#1a6fd4" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="c-label">Fax</div>
+          <div class="c-value">763-421-8896</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="c-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="16" height="12" rx="2" stroke="#1a6fd4" stroke-width="1.5" fill="rgba(26,111,212,0.1)"/>
+            <path d="M2 6l8 6 8-6" stroke="#1a6fd4" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="c-label">Email</div>
+          <div class="c-value"><a href="mailto:dispatch@paktek.us">dispatch@paktek.us</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="c-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10" cy="10" r="7" stroke="#1a6fd4" stroke-width="1.5" fill="rgba(26,111,212,0.1)"/>
+            <ellipse cx="10" cy="10" rx="3.5" ry="7" stroke="#1a6fd4" stroke-width="1" opacity="0.5"/>
+            <line x1="3" y1="10" x2="17" y2="10" stroke="#1a6fd4" stroke-width="1" opacity="0.5"/>
+            <line x1="10" y1="3" x2="10" y2="17" stroke="#1a6fd4" stroke-width="1" opacity="0.3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="c-label">Coverage</div>
+          <div class="c-value">Continental US · Canada · Mexico</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Request a Quote</h3>
+      <!-- FORMSPREE: Replace YOUR_FORM_ID below with your actual form ID from formspree.io -->
+      <!-- Sign up free at formspree.io → New Form → set email to dispatch@paktek.us → copy the form ID -->
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="quote-form">
+        <input type="hidden" name="_replyto" value="dispatch@paktek.us" />
+        <input type="hidden" name="_subject" value="New Quote Request — PakTek" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="first_name" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="last_name" placeholder="Smith" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" name="phone" placeholder="(555) 000-0000" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="you@company.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select name="service">
+            <option value="">Select a service...</option>
+            <option>Heavy Haul (Oversized / OD)</option>
+            <option>Van — Medical Equipment (MRI, Hospital Beds, Lab)</option>
+            <option>Van — Trade Show &amp; Exhibit Freight</option>
+            <option>Van — High-Value / White Glove</option>
+            <option>Project-Based Freight</option>
+            <option>Flatbed / Stepdeck</option>
+            <option>Not sure — need a consultation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell Us About Your Load</label>
+          <textarea name="message" placeholder="Origin, destination, weight, dimensions, timeline, and any special requirements..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Quote Request →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <div class="logo-mark" style="width:36px;height:36px;background:var(--orange);border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff;">PT</div>
+        <span style="font-weight:800;font-size:18px;">PakTek LLC</span>
+      </div>
+      <p>Asset-based carrier agency specializing in heavy haul, white-glove van, and medical equipment freight. Authorized agent for Bennett Motor Express. Serving the US, Canada, and Mexico.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#heavy-haul">Heavy Haul</a></li>
+        <li><a href="#dry-van">Dry Van</a></li>
+        <li><a href="#tradeshow">Trade Show</a></li>
+        <li><a href="#van">Medical &amp; White Glove</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#why">Why PakTek</a></li>
+        <li><a href="#bennett">Bennett Partner</a></li>
+        <li><a href="#capabilities">Our Network</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:7634216969">763-421-6969</a></li>
+        <li><a href="mailto:dispatch@paktek.us">dispatch@paktek.us</a></li>
+        <li><a href="#contact">Anoka, MN 55303</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 PakTek LLC. All rights reserved. Authorized Agent for Bennett Motor Express.</span>
+    <span>Anoka, MN · <a href="tel:7634216969">763-421-6969</a></span>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Nav background on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(11,17,32,0.98)'
+      : 'rgba(11,17,32,0.92)';
+  });
+
+  // Show success state after Formspree redirects back (looks for ?submitted in URL)
+  if (window.location.search.includes('submitted')) {
+    const btn = document.querySelector('.form-submit');
+    if (btn) { btn.textContent = 'Message Sent ✓'; btn.style.background = '#1455a8'; }
+  }
+</script>
+
+<script>
+// ── MARKET NEWS — AI-POWERED LIVE TRUCKING NEWS ──
+const NEWS_CACHE_KEY = 'paktek_news_cache';
+const NEWS_CACHE_TTL = 7 * 24 * 60 * 60 * 1000; // 1 week in ms
+
+const CATEGORIES = ['Freight Rates','Regulations','Heavy Haul','Fuel & Economy','Driver Market','Industry Trends'];
+
+function getCached() {
+  try {
+    const raw = localStorage.getItem(NEWS_CACHE_KEY);
+    if (!raw) return null;
+    const { ts, data } = JSON.parse(raw);
+    if (Date.now() - ts < NEWS_CACHE_TTL) return data;
+  } catch(e) {}
+  return null;
+}
+
+function setCache(data) {
+  try { localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch(e) {}
+}
+
+function formatDate(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function renderNews(articles) {
+  const wrap = document.getElementById('news-grid-wrap');
+  const skel = document.getElementById('news-skeleton');
+  const ts   = document.getElementById('news-timestamp');
+
+  const featured = articles[0];
+  const rest = articles.slice(1);
+
+  let html = '<div class="news-grid">';
+
+  // Featured card (spans full width, 2-col layout)
+  html += `<div class="news-card news-featured">
+    <div>
+      <div class="news-card-tag">${escHtml(featured.category)}</div>
+      <h4>${escHtml(featured.headline)}</h4>
+      <p>${escHtml(featured.summary)}</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:20px;">
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-weight:600;">Why It Matters</div>
+        <p style="font-size:14px;color:#c0cedd;line-height:1.7;margin:0;">${escHtml(featured.impact)}</p>
+      </div>
+      <div class="news-card-footer">
+        <span class="news-card-footer news-date">${escHtml(featured.date)}</span>
+        <span class="news-card-source">${escHtml(featured.source)}</span>
+      </div>
+    </div>
+  </div>`;
+
+  // Regular cards
+  for (const a of rest) {
+    html += `<div class="news-card">
+      <div class="news-card-tag">${escHtml(a.category)}</div>
+      <h4>${escHtml(a.headline)}</h4>
+      <p>${escHtml(a.summary)}</p>
+      <div class="news-card-footer">
+        <span class="news-date">${escHtml(a.date)}</span>
+        <span class="news-card-source">${escHtml(a.source)}</span>
+      </div>
+    </div>`;
+  }
+  html += '</div>';
+
+  skel.style.display = 'none';
+  wrap.innerHTML = html;
+  wrap.style.display = 'block';
+
+  const now = new Date();
+  ts.textContent = 'Last updated: ' + now.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric', hour:'2-digit', minute:'2-digit' });
+}
+
+function showError(msg) {
+  const skel = document.getElementById('news-skeleton');
+  const wrap = document.getElementById('news-grid-wrap');
+  skel.style.display = 'none';
+  wrap.innerHTML = `<div class="news-error"><p>⚠️ ${escHtml(msg)}</p><p style="margin-top:8px;font-size:13px;">Check back shortly or <a href="mailto:dispatch@paktek.us">contact us</a> directly.</p></div>`;
+  wrap.style.display = 'block';
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+async function loadNews(forceRefresh) {
+  const btn = document.getElementById('news-refresh-btn');
+  const skel = document.getElementById('news-skeleton');
+  const wrap = document.getElementById('news-grid-wrap');
+
+  if (!forceRefresh) {
+    const cached = getCached();
+    if (cached) { renderNews(cached); return; }
+  }
+
+  // Show skeleton
+  skel.style.display = 'grid';
+  wrap.style.display = 'none';
+  wrap.innerHTML = '';
+  if (btn) btn.classList.add('loading');
+
+  try {
+    const res = await fetch('/api/news', { method: 'POST' });
+
+    if (!res.ok) throw new Error('API error ' + res.status);
+    const articles = await res.json();
+    if (!Array.isArray(articles) || articles.length < 4) throw new Error('Invalid response format');
+
+    setCache(articles);
+    renderNews(articles);
+  } catch(err) {
+    console.error('News load error:', err);
+    showError('Unable to load live news right now.');
+  } finally {
+    if (btn) btn.classList.remove('loading');
+  }
+}
+
+// Load on page ready
+document.addEventListener('DOMContentLoaded', () => loadNews(false));
+</script>
+
+</body>
+</html>
